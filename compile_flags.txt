@@ -3,6 +3,7 @@
 -Wextra
 -Wshadow
 -Wconversion
+-Wdouble-promotion
 -Isrc
 -isystem
 third_party

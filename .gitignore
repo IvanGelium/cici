@@ -2,15 +2,8 @@
 
 
 build/
-*.o
-*.obj
-*.a
-*.lib
-*.so
-*.dylib
-*.dll
-*.exe
-*.out
+build-wasm/
+.cache/
 
 # Отладочная информация
 *.dSYM/
