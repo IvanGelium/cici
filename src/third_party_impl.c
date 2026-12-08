@@ -10,16 +10,17 @@
 #endif
 
 #define SOKOL_IMPL
-#include "sokol/sokol_app.h"
-#include "sokol/sokol_gfx.h"
+// #include "sokol/sokol_app.h"
+// #include "sokol/sokol_gfx.h"
+
+
+#define SOKOL_IMPL
+#define NK_IMPLEMENTATION
+#define SOKOL_NUKLEAR_IMPL
+#define MINIAUDIO_IMPLEMENTATION
+#include "ui.h"
 #include "sokol/sokol_glue.h"
 #include "sokol/sokol_log.h"
 #include "sokol/sokol_time.h"
-
-#define NK_IMPLEMENTATION
-#define SOKOL_NUKLEAR_IMPL
-#include "ui.h"
-
-#define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio/miniaudio.h"
 // clang-format on
