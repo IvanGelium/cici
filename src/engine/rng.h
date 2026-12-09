@@ -1,5 +1,4 @@
-#ifndef RNG_H
-#define RNG_H
+#pragma once
 
 #include "base.h" // u32, u64, i32
 
@@ -22,4 +21,4 @@ i32 rng_range(pcg32_rng *rng, i32 min, i32 max);
 // случаев)
 bool rng_chance(pcg32_rng *rng, u32 percent);
 
-#endif // RNG_H
+u64 generate_session_seed(void);

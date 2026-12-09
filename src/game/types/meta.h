@@ -2,7 +2,9 @@
 #pragma once
 #include "base.h"
 #include "engine/arena.h"
+#include "engine/rng.h"
 #include "enums.h"
+#include "game/fixed.h"
 #include "macro_sim.h"
 
 #define MAX_PLAYERS 4
@@ -121,7 +123,8 @@ typedef struct {
 
 // Текущее подземелье (живет пока игроки находятся в рейде)
 typedef struct {
-  u32 seed;
+  u64 seed;
+  pcg32_rng dung_rng;
   mem_arena *dungeon_arena; // Хранит клетки, чанки и сущности всех комнат данжа
   mem_arena
       *macro_arena; // Хранит граф связей и данные глобальной симуляции данжа
@@ -179,14 +182,16 @@ typedef struct {
 
 typedef struct {
   u32 current_room_idx; // id комнаты где находится игрок
-  i32 player_x;
-  i32 player_y;
+  fixed_t player_x;
+  fixed_t player_y;
   PlayerInput prev_input;                     // Ввод прошлого тика
   RoomSnapshot rollback_ring[ROLLBACK_TICKS]; // Кольцевой буфер ролбэка
   RoomSnapshot rewind_ring[REWIND_KEYFRAMES]; // Ключевые кадры перемотки
 } PlayerSessionSlot;
 
 typedef struct {
+  u64 seed;
+  pcg32_rng meta_rng;
   u8 player_count;
   bool is_multiplayer;
   bool is_in_raid;

@@ -2,4 +2,4 @@
 
 #include "game/types.h"
 
-void game_update(App *app, double dt);
+void game_update(App *app);

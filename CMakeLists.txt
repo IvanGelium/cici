@@ -74,6 +74,7 @@ target_include_directories(app SYSTEM PRIVATE third_party)
 # Подключаем твои шейдеры (раскомментируй и укажи реальные пути к .glsl файлам)
 target_sokol_shader(app src/assets/shaders/quad.glsl)
 
+
 # Строгие флаги + детерминированная физика (только для твоего кода, не трогают third_party)
 if(MSVC)
     target_compile_options(app PRIVATE /W4 /WX /fp:strict)

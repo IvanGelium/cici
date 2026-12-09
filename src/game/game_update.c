@@ -28,9 +28,9 @@ static PlayerInput gather_tick_input(App *app) {
   return input;
 }
 
-void game_loop_update(App *app, double dt) {
+void game_loop_update(App *app) {
   if (app->state == SCREEN_BOOT) {
-    app->state_timer += (f32)dt;
+    app->state_timer += (f32)app->window.raw_dt;
     if (app->state_timer >= 3.0f) {
       app->state = SCREEN_MAIN_MENU;
       app->state_timer = 0.0f;
@@ -47,7 +47,7 @@ void game_loop_update(App *app, double dt) {
   if (room->status != ROOM_STATUS_ACTIVE)
     return;
 
-  app->accumulator += dt;
+  app->accumulator += app->window.raw_dt;
   const double TICK_DT = 1.0 / 60.0;
 
   while (app->accumulator >= TICK_DT) {
@@ -58,5 +58,6 @@ void game_loop_update(App *app, double dt) {
     room_tick(room, slot, input);
 
     app->accumulator -= TICK_DT;
+    app->window.alpha = app->accumulator;
   }
 }

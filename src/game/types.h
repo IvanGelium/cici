@@ -39,8 +39,38 @@ typedef struct {
 } RenderFonts;
 
 typedef struct {
+  u32 room_idx;
+  f32 x;
+  f32 y;
+} CameraTarget;
+
+typedef struct {
+  CameraTarget target;
+  bool follow_player;
+  f32 anchor_x;
+  f32 anchor_y;
+  f32 offset_x;
+  f32 offset_y;
+  f32 zoom;
+} Camera;
+
+typedef struct {
   RenderFonts fonts;
+  Camera camera;
 } RenderState;
+
+typedef struct {
+  i32 width;
+  i32 height;    // sapp_height()
+  f32 width_f;   // sapp_widthf() (удобно для рендера, чтобы не кастить каждый
+                 // раз)
+  f32 height_f;  // sapp_heightf()
+  f32 dpi_scale; // sapp_dpi_scale()
+  double raw_dt; // Реальное время кадра с ограничением (clamp до 0.1f)
+  double render_dt; // Сглаженное время кадра из sapp
+  double alpha;     // Остаток аккумулятора для интерполяции рендера
+  u64 frame_count; // Счётчик отрендеренных кадров (для шейдеров, мерцания огня)
+} WindowState;
 
 typedef struct App {
   mem_arena *perm_arena;
@@ -48,6 +78,7 @@ typedef struct App {
   f32 state_timer;
   double accumulator;
   bool rewind_held;
+  WindowState window;
   AppState state;
   bool is_focused;
 

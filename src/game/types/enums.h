@@ -26,6 +26,7 @@ typedef enum {
   SCREEN_BOOT,
   SCREEN_MAIN_MENU,
   SCREEN_GAME,
+  SCREEN_OVERWORLD,
   SCREEN_LOAD,
   SCREEN_PAUSE_MENU,
   SCREEN_COUNT,
@@ -97,3 +98,21 @@ typedef enum {
 
   LAYER_COUNT // Общее количество слоёв (10)
 } RenderLayer;
+
+// Идентификаторы независимых последовательностей (streams) для PCG32
+typedef enum {
+  RNG_STREAM_NONE = 0,
+
+  RNG_STREAM_META_OVERWORLD = 1,
+  RNG_STREAM_META_CAMP = 2,
+  RNG_STREAM_DUNGEON_SEED = 3,
+
+  RNG_STREAM_DNG_LAYOUT = 10,
+  RNG_STREAM_DNG_MACRO = 11,
+
+  RNG_STREAM_ROOM_GEN = 1000,
+  RNG_STREAM_ROOM_LOOT = 2000,
+  RNG_STREAM_ROOM_SIM = 3000,
+
+  RNG_STREAM_COMBAT = 4000,
+} RngStreamID;

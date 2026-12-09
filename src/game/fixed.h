@@ -1,10 +1,11 @@
 #pragma once
+#include "base.h"
 #include <stdint.h>
 
-typedef int32_t fixed_t;
-typedef int64_t fixed64_t;
+typedef i32 fixed_t;
+typedef i64 fixed64_t;
 
-fixed_t fp_from_int(int32_t v);
+fixed_t fp_from_int(i32 v);
 
 fixed_t fp_from_f32(float v);
 

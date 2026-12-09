@@ -9,15 +9,19 @@
 #include "engine/render.c"
 #include "engine/render.h"
 #include "game/game.c"
-#include "game/logo.c"
-#include "game/logo.h"
+#include "game/render/logo.c"
+#include "game/render/logo.h"
 #include "game/game.h"
 #include "game/game_update.c"
 #include "game/game_update.h"
 #include "game/keymap.c"
 #include "game/meta.c"
-#include "game/render_update.c"
-#include "game/render_update.h"
+#include "engine/rng.h"
+#include "game/render/camera.h"
+#include "game/render/camera.c"
+#include "engine/rng.c"
+#include "game/render/render_update.c"
+#include "game/render/render_update.h"
 #include "game/save_system.c"
 #include "game/save_system.h"
 #include "game/types.h"
@@ -26,8 +30,6 @@
 #include "miniaudio/miniaudio.h"
 #include "engine/logger.h"
 #include "engine/logger.c"
-// #include "sokol/sokol_app.h"
-// #include "sokol/sokol_gfx.h"
 #include "ui.h"
 
 #include "sokol/sokol_glue.h"
@@ -38,10 +40,6 @@
 // clang-format on
 
 App app = {0};
-
-// ============================================================================
-// ТОЧКА ВХОДА ИНИЦИАЛИЗАЦИИ ПРИЛОЖЕНИЯ (Sokol init_cb)
-// ============================================================================
 
 void init(void) {
   app.state = SCREEN_BOOT;
@@ -59,7 +57,6 @@ void init(void) {
   //     false);
   // TODO убирает ОС курсор, в будущем заменить на то чтобы убирал nuklear
   // курсор и отдавал OS картинку для курсора
-
   usize mem_size = calc_perm_arena_size();
   app.perm_arena = mem_arena_create(mem_size);
 
@@ -90,7 +87,17 @@ static void frame(void) {
   if (dt > 0.1)
     dt = 0.1;
 
-  game_loop_update(&app, dt);
+  app.window = (WindowState){
+      .raw_dt = dt,
+      .render_dt = sapp_frame_duration(),
+      .frame_count = 0,
+      .width = sapp_width(),
+      .height = sapp_height(),
+      .height_f = sapp_heightf(),
+      .width_f = sapp_widthf(),
+      .dpi_scale = sapp_dpi_scale(),
+  };
+  game_loop_update(&app);
   render_update(&app);
 }
 

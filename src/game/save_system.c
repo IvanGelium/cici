@@ -15,6 +15,11 @@ static void session_create_default(App *app) {
   Session *s = &app->session;
   memset(s, 0, sizeof(Session));
 
+  app->session.seed = generate_session_seed();
+  pcg32_rng meta_rng = {0};
+  rng_seed(&meta_rng, app->session.seed, RNG_STREAM_META_OVERWORLD);
+  app->session.meta_rng = meta_rng;
+
   s->player_count = 1;
   s->is_in_raid = true; // Пока стартуем сразу в режиме рейда
   s->meta_arena = app->perm_arena;
@@ -26,11 +31,15 @@ static void session_create_default(App *app) {
 
   // 2. Резервируем пул комнат для текущего данжа (пока без генерации самой
   // карты!)
+  pcg32_rng dung_rng = {0};
+  u64 dung_seed = rng_u32(&app->session.meta_rng);
+  rng_seed(&dung_rng, dung_seed, RNG_STREAM_DUNGEON_SEED);
   Dungeon *d = &meta->current_dungeon;
+  d->seed = dung_seed;
+  d->dung_rng = dung_rng;
   d->dungeon_arena = app->perm_arena;
   d->macro_arena = app->perm_arena;
-  d->room_counter = 0; // 0 означает, что данж еще не сгенерирован
-                       // (сгенерируется в load_session)
+  d->room_counter = 0;
   d->rooms = (Room *)mem_arena_push(d->dungeon_arena,
                                     sizeof(Room) * MAX_DUNGEON_ROOMS);
 
@@ -85,11 +94,27 @@ void load_profile(App *app) {
 }
 
 void load_session(App *app) {
-  UNUSED(app);
   app->session.players[0].current_room_idx = 1;
   app->session.meta.current_dungeon.rooms[1].status = ROOM_STATUS_ACTIVE;
   app->session.players[0].player_x = 200;
   app->session.players[0].player_y = 200;
+  u16 x = 600;
+  u16 y = 400;
+  app->session.meta.current_dungeon.rooms[1].width = x;
+  app->session.meta.current_dungeon.rooms[1].height = y;
+  pcg32_rng rng = app->session.meta.current_dungeon.dung_rng;
+  for (usize i = 0; i < x * y; i++) {
+
+    if (rng_chance(&rng, 33)) {
+      app->session.meta.current_dungeon.rooms[1].cells[i] =
+          (Cell){.mat = MAT_BEDROCK};
+    } else if (rng_chance(&rng, 33)) {
+      app->session.meta.current_dungeon.rooms[1].cells[i] =
+          (Cell){.mat = MAT_SAND};
+    }
+  }
+
   printf("%s\n", "Система загрузки (save_system.c) пока не добавлена.");
   app->state = SCREEN_GAME;
+  app->render.camera.follow_player = true;
 }

@@ -1,4 +1,4 @@
-#include "game/logo.h"
+#include "game/render/logo.h"
 #include "engine/logger.h"
 #include "engine/render.h"
 
